@@ -1,0 +1,15 @@
+Xbox Firmware Manager (Decky Loader Plugin)
+Licensed under the GNU General Public License, version 3 (GPL-3.0-only).
+
+This plugin integrates the open-source Rust flashing core from XPadZap:
+  XPadZap 0.1.1
+  Copyright (C) 2026 Ash Lockett, NerdZap (https://nerdzap.com) and contributors
+  https://github.com/NerdZap/XPadZap
+  License: GPL-3.0-only
+
+See backend/xpadzap/NOTICE and LICENSE for full third-party license notices.
+
+Xbox is a trademark of Microsoft Corporation. This project is independent and
+not affiliated with, approved by, or supported by Microsoft. Firmware images are
+downloaded directly from Microsoft's official distribution servers on demand and
+are never bundled or redistributed.

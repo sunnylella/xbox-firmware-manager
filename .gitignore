@@ -1,0 +1,11 @@
+node_modules/
+dist/
+out/
+bin/
+backend/out/
+backend/xpadzap/target/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.zip
+.DS_Store

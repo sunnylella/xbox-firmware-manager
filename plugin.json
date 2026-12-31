@@ -1,0 +1,11 @@
+{
+  "name": "Xbox Firmware Manager",
+  "author": "sunnylella",
+  "flags": ["root"],
+  "api_version": 1,
+  "publish": {
+    "tags": ["xbox", "controller", "firmware", "hardware", "root"],
+    "description": "Automatically detects connected Xbox controllers over Bluetooth and USB, diagnoses firmware issues, updates firmware directly over USB using XPadZap's open-source engine, and verifies the update succeeded.",
+    "image": "https://opengraph.githubassets.com/1/sunnylella/xbox-firmware-manager"
+  }
+}

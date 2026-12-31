@@ -1,0 +1,62 @@
+name: Build and Release Decky Plugin
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pnpm 12
+        run: npm install -g pnpm@12
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck & build Decky frontend
+        run: |
+          pnpm run typecheck
+          pnpm run build
+
+      - name: Run Python unit & integration tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Build XPadZap native Rust engine (SteamOS Holo toolchain)
+        run: |
+          docker build -t xbox-fw-manager-backend:latest -f backend/Dockerfile backend
+          docker run --rm -v "${{ github.workspace }}/backend:/backend" xbox-fw-manager-backend:latest
+          mkdir -p bin
+          cp backend/out/xpadzap bin/xpadzap
+          chmod +x bin/xpadzap
+          ./bin/xpadzap status
+
+      - name: Package Decky Loader plugin zip
+        run: bash scripts/package.sh
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xbox-firmware-manager
+          path: out/xbox-firmware-manager.zip
+
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/xbox-firmware-manager.zip
+          generate_release_notes: true

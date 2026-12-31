@@ -1,0 +1,54 @@
+{
+  "name": "xbox-firmware-manager",
+  "version": "0.1.0",
+  "description": "Decky Loader plugin to detect Xbox controller firmware issues, update firmware natively over USB, and verify updates on Steam Deck.",
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w",
+    "typecheck": "tsc --noEmit",
+    "test:py": "python3 -m unittest discover -s tests -v",
+    "build:backend": "bash scripts/build-backend.sh",
+    "package": "bash scripts/package.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sunnylella/xbox-firmware-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sunnylella/xbox-firmware-manager/issues"
+  },
+  "homepage": "https://github.com/sunnylella/xbox-firmware-manager#readme",
+  "author": "Sunny Lella <sunnylella@gmail.com>",
+  "keywords": [
+    "decky",
+    "steam-deck",
+    "xbox",
+    "controller",
+    "firmware",
+    "xpadzap"
+  ],
+  "license": "GPL-3.0-only",
+  "devDependencies": {
+    "@decky/rollup": "^1.0.2",
+    "@decky/ui": "^4.11.0",
+    "@types/react": "19.1.1",
+    "@types/react-dom": "19.1.1",
+    "@types/webpack": "^5.28.5",
+    "rollup": "^4.53.3",
+    "typescript": "^5.6.2"
+  },
+  "dependencies": {
+    "@decky/api": "^1.1.3",
+    "react-icons": "^5.3.0",
+    "tslib": "^2.7.0"
+  },
+  "pnpm": {
+    "peerDependencyRules": {
+      "ignoreMissing": [
+        "react",
+        "react-dom"
+      ]
+    }
+  }
+}
